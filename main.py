@@ -11,12 +11,16 @@ Winner: angle 1. Lowercase texting voice, the water bottle as witness, and the m
 import os
 from pathlib import Path
 
+# Final line, kept lowercase so it reads as a text, not a slogan.
 ENTRY = "day 1 of being empty. the water bottle says hi. i told it you're 'in a meeting.' we both know you're just scrolling."
 
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 160, "entry must be 1-160 characters"
     assert "\n" not in ENTRY, "entry must be one line"
+    # Revised after running it: guard against stray padding, which would
+    # waste characters against the 160-character gate.
+    assert ENTRY == ENTRY.strip(), "entry must not have padding"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
